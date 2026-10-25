@@ -48,8 +48,8 @@ message definitions), copy over, and refresh this table.
   planners cannot route into the ground-strike band (used by
   avoidance.launch at 0.22 m). Adding the MapParameters member changes its
   ABI: always rebuild with `--packages-above plan_env`.
-- Everything under `bspline_opt` / `path_searching` / `traj_utils` /
-  `cmake_utils`: currently byte-identical to upstream `23a8d5a`.
+- `path_searching` / `traj_utils` / `cmake_utils`: byte-identical to upstream `23a8d5a` (2026-08-28 复核)
+- `bspline_opt/src/bspline_optimizer.cpp`: **含 rebound 回退修复**（上游仅 WARN "Failed to generate direction. It doesn't matter." 并放任控制点无回弹力；本树在 checkCollisionAndRebound 中将未分配点锚定到最近 A* 逃生路径路点）。2026-08-28 diff 审计发现 VENDOR_NOTES 此前"逐字节一致"的说法已过时——该修复系原项目在负载实验后加入。
 
 ## Known upstream limitation (follow-up)
 
